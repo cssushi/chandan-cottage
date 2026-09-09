@@ -6,14 +6,14 @@ A build-free, responsive hospitality website for Chandan Cottage and its restaur
 
 ```text
 .
-├── assets/       Supplied logos, PDFs, and source brand material
+├── assets/       Supplied logos and compressed page-image assets
 ├── app.js        Structured menu data and page interactions
 ├── index.html    Single-page hospitality experience
 ├── styles.css    Responsive visual system
 └── README.md
 ```
 
-The site intentionally uses the supplied PDFs as source photography because they are the primary brand material. Business details that were not supplied remain editable placeholders.
+The supplied PDF pages have been rendered into compressed JPEG assets so Cloudflare Pages can serve the original brand material without exceeding its 25 MiB asset limit. Business details that were not supplied remain editable placeholders.
 
 ## Run locally
 
