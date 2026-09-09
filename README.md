@@ -33,7 +33,7 @@ Then open <http://127.0.0.1:4173/>.
 4. Use these build settings:
    - Framework preset: `None`
    - Build command: leave empty
-   - Build output directory: `/`
+   - Build output directory: `.`
    - Root directory: `/`
 5. Choose **Save and Deploy**.
 
