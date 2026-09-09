@@ -16,9 +16,11 @@ const search = document.querySelector('#menu-search');
 let activeCategory = 'All';
 
 const allCategories = ['All', ...menuData.map(section => section.category)];
-tabs.innerHTML = allCategories.map(category => `<button class="menu-tab${category === 'All' ? ' active' : ''}" role="tab" aria-selected="${category === 'All'}" data-category="${category}">${category}</button>`).join('');
+if (tabs && list && search) {
+  tabs.innerHTML = allCategories.map(category => `<button class="menu-tab${category === 'All' ? ' active' : ''}" role="tab" aria-selected="${category === 'All'}" data-category="${category}">${category}</button>`).join('');
+}
 
-tabs.addEventListener('click', (event) => {
+tabs?.addEventListener('click', (event) => {
   const tab = event.target.closest('.menu-tab');
   if (!tab) return;
   activeCategory = tab.dataset.category;
@@ -29,7 +31,7 @@ tabs.addEventListener('click', (event) => {
   });
   renderMenu();
 });
-search.addEventListener('input', renderMenu);
+search?.addEventListener('input', renderMenu);
 
 function itemMarkup(item) {
   const [name, price, note] = item;
@@ -50,9 +52,9 @@ function renderMenu() {
   const sections = menuData.filter(section => activeCategory === 'All' || section.category === activeCategory);
   list.innerHTML = sections.map(section => sectionMarkup(section, query)).join('') || '<p>No dishes found. Try another search.</p>';
 }
-renderMenu();
+if (tabs && list && search) renderMenu();
 
-document.querySelector('.menu-toggle').addEventListener('click', (event) => {
+document.querySelector('.menu-toggle')?.addEventListener('click', (event) => {
   const button = event.currentTarget;
   const nav = document.querySelector('.mobile-nav');
   const open = nav.classList.toggle('open');
@@ -60,7 +62,8 @@ document.querySelector('.menu-toggle').addEventListener('click', (event) => {
 });
 document.querySelectorAll('.mobile-nav a').forEach(link => link.addEventListener('click', () => document.querySelector('.mobile-nav').classList.remove('open')));
 
-document.querySelector('#booking-form').addEventListener('submit', (event) => {
+const bookingForm = document.querySelector('#booking-form');
+bookingForm?.addEventListener('submit', (event) => {
   event.preventDefault();
   document.querySelector('#form-status').textContent = 'Your enquiry is ready. Add the property booking contact to connect this form.';
 });
