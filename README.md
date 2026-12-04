@@ -7,9 +7,15 @@ A build-free, responsive hospitality website for Chandan Cottage and its restaur
 ```text
 .
 ├── assets/       Supplied logos and compressed page-image assets
-├── app.js        Structured menu data and page interactions
+├── app.js        Page interactions and menu rendering
+├── config.js     Site, brand, SEO, and design-token configuration
+├── content.js    Editable menu data and booking copy
 ├── index.html    Single-page hospitality experience
+├── alpine.html   Standalone Alpine Fork restaurant page
+├── gallery.html  Editorial photography gallery
 ├── styles.css    Responsive visual system
+├── robots.txt    Crawler access rules
+├── sitemap.xml   Public page index for search engines
 └── README.md
 ```
 
