@@ -154,7 +154,7 @@ h2 {
   line-height: 1.04;
   letter-spacing: 0;
   margin: 18px 0 20px;
-  color: white;
+  color: black;
 }
 
 h2 em {
@@ -570,6 +570,7 @@ small {
 .hero-actions {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 12px;
 }
 
@@ -695,7 +696,7 @@ small {
   object-fit: cover;
   object-position: center 50%;
   transform: scale(1.04);
-  filter: saturate(0.58) sepia(0.08);
+  filter: brightness(0.72) saturate(0.58) sepia(0.08);
 }
 
 .atmosphere-copy {
@@ -1593,6 +1594,10 @@ small {
   color: white;
 }
 
+.book-copy h2 {
+  color: white;
+}
+
 .booking-form {
   max-width: 500px;
   display: flex;
@@ -1645,6 +1650,10 @@ small {
   border-top: 1px solid var(--line);
   padding: 60px var(--spacing-px-large);
   max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.7fr) minmax(0, 0.8fr) minmax(0, 1.5fr);
+  gap: 40px;
+  align-items: start;
 }
 
 .footer-container {
@@ -1691,11 +1700,16 @@ small {
 }
 
 .footer-column a,
-.footer-column span {
+.footer-column span,
+.footer-column address {
   font-size: 13px;
   color: #52605a;
   line-height: 1.6;
   transition: color var(--transition-fast);
+}
+
+.footer-column address {
+  font-style: normal;
 }
 
 .footer-column a:hover {
@@ -1703,6 +1717,7 @@ small {
 }
 
 .footer-bottom {
+  grid-column: 1 / -1;
   max-width: var(--max-width);
   margin: 0 auto;
   padding-top: 30px;
@@ -1997,9 +2012,13 @@ small {
   }
 
   /* Footer */
-  .footer-container {
-    grid-template-columns: 1fr;
-    gap: 30px;
+  .site-footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px 20px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
   }
 
   .footer-bottom {
