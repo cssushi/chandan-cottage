@@ -864,8 +864,8 @@ small {
 
 .room-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--gap-medium);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-small);
   max-width: var(--max-width);
   margin: 0 auto;
 }
@@ -882,6 +882,16 @@ small {
 
 .room-card.offset {
   margin-top: 40px;
+}
+
+.room-card .pdf-frame img {
+  filter: saturate(0.9) contrast(0.98) brightness(0.9);
+}
+
+@media (max-width: 1000px) {
+  .room-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .room-card-body {
