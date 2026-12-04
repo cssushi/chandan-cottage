@@ -163,7 +163,7 @@ Content constrains to 1240px centered. Full-bleed sections expand beyond with ca
 
 ### Grid Systems
 
-**2-column grid (intro, split-feature, quiet, alpine story):**
+**2-column grid (intro, split-feature, alpine story):**
 ```css
 .grid-2 {
   grid-template-columns: 1fr 1fr;
@@ -179,6 +179,8 @@ Reflows to 1 column at 800px breakpoint.
   gap: var(--gap-medium);
 }
 ```
+
+**Guest reviews:** `.review-grid` displays three review cards on desktop and stacks them on mobile.
 
 **4-column gallery masonry:**
 ```css
