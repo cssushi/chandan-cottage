@@ -26,7 +26,7 @@ search?.addEventListener('input', renderMenu);
 
 function itemMarkup(item) {
   const [name, price, note] = item;
-  return `<div class="menu-item"><div class="menu-item-name"><span class="veg-dot" aria-hidden="true"></span><span>${name}${note ? `<small>${note}</small>` : ''}</span></div><span class="menu-price">${price === '' ? '' : `₹${price}`}</span></div>`;
+  return `<div class="menu-item"><div class="menu-item-name"><span class="menu-item-marker" aria-hidden="true"></span><span>${name}${note ? `<small>${note}</small>` : ''}</span></div><span class="menu-price">${price === '' ? '' : `₹${price}`}</span></div>`;
 }
 function sectionMarkup(section, query) {
   const groups = section.groups || [{ title: '', items: section.items || [], note: '' }];
@@ -66,8 +66,13 @@ const bookingForm = document.querySelector('#booking-form');
 const checkinInput = bookingForm?.querySelector('[name="checkin"]');
 const checkoutInput = bookingForm?.querySelector('[name="checkout"]');
 
+function dateInputValue(date = new Date()) {
+  const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 60_000);
+  return localDate.toISOString().slice(0, 10);
+}
+
 if (checkinInput && checkoutInput) {
-  const today = new Date().toISOString().split('T')[0];
+  const today = dateInputValue();
   checkinInput.min = today;
   checkoutInput.min = today;
   checkinInput.addEventListener('change', () => {
@@ -80,7 +85,7 @@ bookingForm?.addEventListener('submit', (event) => {
   const status = document.querySelector('#form-status');
   const checkin = checkinInput?.value;
   const checkout = checkoutInput?.value;
-  const today = new Date().toISOString().split('T')[0];
+  const today = dateInputValue();
 
   if (checkin < today || checkout < today) {
     status.textContent = contentConfig.booking.pastDateMessage;
@@ -92,45 +97,33 @@ bookingForm?.addEventListener('submit', (event) => {
     return;
   }
 
-  const bookingUrl = siteConfig.booking.url;
-  if (siteConfig.booking.method === 'url' && bookingUrl && !bookingUrl.includes('[')) {
-    status.textContent = contentConfig.booking.configuredMessage;
-    window.location.assign(bookingUrl);
-    return;
-  }
-
-  if (siteConfig.booking.method === 'whatsapp') {
-    const formData = new FormData(bookingForm);
-    const formatDate = value => new Date(`${value}T00:00:00`).toLocaleDateString('en-IN', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric'
-    });
-    const message = [
-      'Hello Chandan Cottage, I would like to enquire about a stay.',
-      `Name: ${formData.get('name')}`,
-      '',
-      `Check-in: ${formatDate(checkin)}`,
-      `Check-out: ${formatDate(checkout)}`,
-      `Adults: ${formData.get('adults')}`,
-      `Children: ${formData.get('children')}`,
-      `Rooms: ${formData.get('rooms')}`
-    ].join('\n');
-    const phoneNumber = siteConfig.booking.fallbackPhone.replace(/\D/g, '');
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-    const whatsappLink = document.createElement('a');
-    whatsappLink.href = whatsappUrl;
-    whatsappLink.target = '_blank';
-    whatsappLink.rel = 'noopener noreferrer';
-    whatsappLink.textContent = 'Open WhatsApp';
-    status.replaceChildren(
-      document.createTextNode(contentConfig.booking.enquiryMessage),
-      document.createTextNode(' '),
-      whatsappLink
-    );
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-    return;
-  }
-
-  status.textContent = contentConfig.booking.enquiryMessage;
+  const formData = new FormData(bookingForm);
+  const formatDate = value => new Date(`${value}T00:00:00`).toLocaleDateString('en-IN', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+  const message = [
+    'Hello Chandan Cottage, I would like to enquire about a stay.',
+    `Name: ${formData.get('name')}`,
+    '',
+    `Check-in: ${formatDate(checkin)}`,
+    `Check-out: ${formatDate(checkout)}`,
+    `Adults: ${formData.get('adults')}`,
+    `Children: ${formData.get('children')}`,
+    `Rooms: ${formData.get('rooms')}`
+  ].join('\n');
+  const phoneNumber = siteConfig.booking.whatsappPhone.replace(/\D/g, '');
+  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+  const whatsappLink = document.createElement('a');
+  whatsappLink.href = whatsappUrl;
+  whatsappLink.target = '_blank';
+  whatsappLink.rel = 'noopener noreferrer';
+  whatsappLink.textContent = 'Open WhatsApp';
+  status.replaceChildren(
+    document.createTextNode(contentConfig.booking.enquiryMessage),
+    document.createTextNode(' '),
+    whatsappLink
+  );
+  window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 });

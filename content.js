@@ -8,7 +8,6 @@ export const contentConfig = {
     enquiryMessage: 'If WhatsApp does not open, use this link. Review your enquiry and tap Send to submit it:',
     invalidDateMessage: 'Please choose a check-out date after your check-in date.',
     pastDateMessage: 'Please choose dates from today onwards.',
-    configuredMessage: 'Your dates are ready. Continue through the booking channel to complete your enquiry.'
   }
 };
 
