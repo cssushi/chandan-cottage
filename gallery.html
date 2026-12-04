@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" id="top">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -37,11 +37,30 @@
   </script>
 </head>
 <body class="gallery-page">
-  <header class="site-header" id="top"><a class="brand-lockup" href="index.html" aria-label="Chandan Cottage home"><img src="assets/Chandan Cottage Logo.png" alt="Chandan Cottage" decoding="async" /></a><nav class="desktop-nav" aria-label="Gallery navigation"><a href="index.html#stay">Stay</a><a class="active-nav" href="gallery.html">Gallery</a><a href="alpine.html">Alpine Fork</a><a href="index.html#book">Book</a></nav><a class="button button-dark header-book" href="index.html#book">Book your stay <span>↗</span></a><button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button></header>
-  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" aria-hidden="true"><a href="index.html#stay">Stay</a><a href="gallery.html">Gallery</a><a href="alpine.html">Alpine Fork</a><a href="index.html#book">Book your stay</a></nav>
+  <header class="site-header">
+    <a class="brand-lockup" href="index.html#home" aria-label="Chandan Cottage home"><img src="assets/Chandan Cottage Logo.png" alt="Chandan Cottage" decoding="async" /></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="index.html#stay">Stay</a><a class="active-nav" aria-current="page" href="gallery.html">Gallery</a><a href="index.html#testimonials">Experience</a><a href="alpine.html">Alpine Fork</a>
+    </nav>
+    <a class="button button-dark header-book" href="index.html#book">Book your stay</a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+  </header>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Main navigation" aria-hidden="true">
+    <a href="index.html#stay">Stay</a><a href="gallery.html" aria-current="page">Gallery</a><a href="index.html#testimonials">Experience</a><a href="alpine.html">Alpine Fork</a><a href="index.html#book">Book your stay</a>
+  </nav>
   <main>
-    <section class="gallery-hero"><div class="gallery-hero-copy"><div class="section-kicker">Chandan Cottage / visual collection</div><h1>Rooms, light,<br /><em>mountain air.</em></h1><p>A closer look at the spaces, textures, and quiet details that shape the stay.</p></div><div class="gallery-hero-image"><img src="assets/cottage/cottage-02.jpg" alt="Chandan Cottage exterior and mountain atmosphere" fetchpriority="high" decoding="async" /></div></section>
-    <section class="gallery-collection section"><div class="gallery-section-heading"><div class="section-kicker">01 / The collection</div><p>Images from the supplied Chandan Cottage material, separated into individual views where the original pages held multiple photographs.</p></div><div class="gallery-masonry">
+    <section class="gallery-hero">
+      <div class="gallery-hero-copy">
+        <p class="eyebrow light">01 / Chandan Cottage · Manali</p>
+        <h1>Gallery</h1>
+        <p>Rooms, thoughtful details, and mountain views—take a closer look at the cottage.</p>
+      </div>
+      <div class="gallery-hero-image">
+        <img src="assets/cottage/calltoaction.jpg" alt="Chandan Cottage glowing warmly in a snowy mountain setting" fetchpriority="high" decoding="async" />
+        <span>Chandan Cottage · Manali</span>
+      </div>
+    </section>
+    <section class="gallery-collection section"><div class="gallery-section-heading"></div><div class="gallery-masonry">
       <figure class="gallery-tile gallery-tile-wide"><button type="button" class="lightbox-trigger" data-full="assets/cottage/detail/cottage-03-01.jpg"><img src="assets/cottage/detail/cottage-03-01.jpg" alt="Chandan Cottage room interior" loading="lazy" /><span>Rooms / 01</span></button></figure>
       <figure class="gallery-tile"><button type="button" class="lightbox-trigger" data-full="assets/cottage/detail/cottage-03-02.jpg"><img src="assets/cottage/detail/cottage-03-02.jpg" alt="Chandan Cottage bed detail" loading="lazy" /><span>Rooms / 02</span></button></figure>
       <figure class="gallery-tile gallery-tile-tall"><button type="button" class="lightbox-trigger" data-full="assets/cottage/detail/cottage-04-01.jpg"><img src="assets/cottage/detail/cottage-04-01.jpg" alt="Chandan Cottage bedroom" loading="lazy" /><span>Rooms / 03</span></button></figure>
@@ -57,7 +76,7 @@
     <section class="gallery-close section"><div class="section-kicker">02 / Keep exploring</div><h2>The cottage is<br /><em>waiting up there.</em></h2><a class="button button-dark" href="index.html#book">Plan your stay <span>↗</span></a></section>
   </main>
   <div class="lightbox" role="dialog" aria-modal="true" aria-label="Expanded gallery image" aria-hidden="true"><button class="lightbox-close" type="button" aria-label="Close image">×</button><img src="" alt="" /></div>
-  <footer class="site-footer"><div class="footer-brand"><img src="assets/Chandan Cottage Logo.png" alt="Chandan Cottage" /><p>Mountains, warmth, and a little more room to breathe.</p></div><div class="footer-column"><span class="footer-label">Explore</span><a href="index.html#stay">Stay</a><a href="gallery.html">Gallery</a><a href="alpine.html">Alpine Fork</a></div><div class="footer-column"><span class="footer-label">Room service</span><a href="tel:6230095618">62300-95618</a><a href="tel:9155546381">91555-46381</a></div><div class="footer-bottom"><span>© 2026 Chandan Cottage</span><a href="#top">Back to top ↑</a><span>Alpine Fork · by Chandan Cottage</span></div></footer>
+  <footer class="site-footer"><div class="footer-brand"><img src="assets/Chandan Cottage Logo.png" alt="Chandan Cottage" /><p>Mountains, warmth, and a little more room to breathe.</p></div><div class="footer-column"><span class="footer-label">Explore</span><a href="index.html#stay">Stay</a><a href="gallery.html">Gallery</a><a href="alpine.html">Alpine Fork</a></div><div class="footer-column"><span class="footer-label">Book</span><a href="index.html#book">Book your stay</a><a href="gallery.html">View the gallery</a></div><div class="footer-column"><span class="footer-label">Contact</span><address>V.P.O. Chhiyal, Chandan Cottage, Kanyal Rd, Simsa Village, Manali, Himachal Pradesh 175131</address><a href="tel:+918091385550">8091385550</a></div><div class="footer-bottom"><span>© 2026 Chandan Cottage</span><a href="#top">Back to top ↑</a><span>Alpine Fork · by Chandan Cottage</span></div></footer>
   <script type="module" src="app.js"></script>
   <script>const lightbox=document.querySelector('.lightbox');const lightboxImage=lightbox.querySelector('img');document.querySelectorAll('.lightbox-trigger').forEach(button=>button.addEventListener('click',()=>{lightboxImage.src=button.dataset.full;lightboxImage.alt=button.querySelector('img').alt;lightbox.classList.add('open');lightbox.setAttribute('aria-hidden','false')}));function closeLightbox(){lightbox.classList.remove('open');lightbox.setAttribute('aria-hidden','true');lightboxImage.src=''}document.querySelector('.lightbox-close').addEventListener('click',closeLightbox);lightbox.addEventListener('click',event=>{if(event.target===lightbox)closeLightbox()});document.addEventListener('keydown',event=>{if(event.key==='Escape')closeLightbox()});</script>
 </body>

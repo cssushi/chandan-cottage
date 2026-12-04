@@ -438,6 +438,10 @@ small {
   color: var(--rust);
 }
 
+.desktop-nav a[aria-current="page"] {
+  color: var(--rust);
+}
+
 .header-book {
   white-space: nowrap;
 }
@@ -490,6 +494,10 @@ small {
 
 .mobile-nav a:hover {
   background: rgba(24, 36, 33, 0.04);
+}
+
+.mobile-nav a[aria-current="page"] {
+  color: var(--rust);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1113,10 +1121,6 @@ small {
 
 .alpine-page {
   background: #eee6d8;
-}
-
-.alpine-header {
-  background: rgba(240, 230, 216, 0.95);
 }
 
 .alpine-page-hero {
@@ -1807,6 +1811,10 @@ small {
    ============================================================================ */
 
 @media (max-width: 800px) {
+  :root {
+    --header-height: 68px;
+  }
+
   /* Header & Navigation */
   .site-header {
     height: 68px;
@@ -1951,6 +1959,11 @@ small {
   /* Alpine Page */
   .alpine-brand-group {
     gap: 10px;
+  }
+
+  .alpine-nav-brand img {
+    width: 130px;
+    height: 48px;
   }
 
   .cottage-nav-mark {
