@@ -14,7 +14,7 @@ export const siteConfig = {
       tagline: 'mountain hospitality',
       description: 'A quiet mountain stay, shaped by warmth, natural textures, and the kind of stillness that makes room for you.',
       phone: '+91 80913 85550',
-      email: '[EMAIL ADDRESS]',
+      email: 'chandancottage111@gmail.com',
     },
     restaurant: {
       name: 'Alpine Fork',
